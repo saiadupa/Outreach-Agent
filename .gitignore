@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+outreach_agent.db
+outreach_agent.db-journal
+outreach_agent.db-shm
+outreach_agent.db-wal
+.pytest_cache/
+.mypy_cache/
+*.log
+out/
+data/
+
+# Smoke-test scratch dirs (created by scripts/*.py)
+_e2e_home/
+_li_smoke/
+_live_smoke/
+_smoke_home/
+_info_smoke/
+
+# Build artifacts
+outreach_agent.egg-info/
+build/
+dist/

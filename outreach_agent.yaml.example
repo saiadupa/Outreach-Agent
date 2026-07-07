@@ -1,0 +1,50 @@
+# Outreach Agent defaults. Optional — CLI flags override these.
+# Copy to `outreach_agent.yaml` and edit for your ICP / region / industry.
+
+# --- Discovery ---
+default_source: osm
+
+# The single area `outreach_agent run` uses by default
+default_area: "Oakland County, MI"
+
+# Rotation: the autonomous agent cycles through these in order
+# (it picks the next one on each tick when more discovery is needed).
+# Replace these with the counties / metros you actually care about.
+# Built-in OSM bounding boxes: see outreach_agent/sources/osm.py — MI_COUNTIES.
+# For any other area, the agent will use web_search / find_company_homepages.
+areas:
+  - "Oakland County, MI"
+  - "Macomb County, MI"
+  - "Wayne County, MI"
+  - "Washtenaw County, MI"
+  - "Livingston County, MI"
+  - "Genesee County, MI"
+
+# OSM categories to query. Pick the ones that match your ICP.
+osm_categories:
+  - office
+  - shop
+  - healthcare
+  - amenity=clinic
+  - amenity=dentist
+  - amenity=veterinary
+  - amenity=pharmacy
+  - craft
+  - industrial
+
+# NAICS codes you want prioritized (best-effort hint to the agent).
+# These are examples — replace with codes that match your ICP.
+naics:
+  - "541512"   # Computer Systems Design Services
+  - "541110"   # Lawyers
+  - "541211"   # CPAs
+  - "621210"   # Dentists
+  - "621498"   # Outpatient Care
+  - "332710"   # Machine Shops
+  - "541330"   # Engineering Services
+
+# --- Batch sizes ---
+discover_limit: 50
+enrich_batch: 20
+verify_batch: 20
+harvest_batch: 10
